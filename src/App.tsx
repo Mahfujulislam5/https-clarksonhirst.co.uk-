@@ -55,7 +55,10 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ffffff] text-[#0f172a]">
+    <div
+      className="min-h-screen text-[#f8fafc] transition-colors duration-700"
+      style={{ backgroundColor: activeTheme.baseBg }}
+    >
       <PointerAura
         accentHex={activeTheme.accentHex}
         glowColor={activeTheme.glowColor}

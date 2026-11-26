@@ -19,7 +19,7 @@ function AccreditationIcon({ id }: { id: string }) {
       return (
         <svg viewBox="0 0 30 31" className="w-6 h-6 shrink-0" fill="none" aria-hidden="true">
           <defs>
-            <mask id="ch-bite-mask-light">
+            <mask id="ch-bite-mask-midnight">
               <rect width="30" height="31" fill="white" />
               <circle cx="19.5" cy="10.5" r="5.1" fill="black" />
             </mask>
@@ -31,7 +31,7 @@ function AccreditationIcon({ id }: { id: string }) {
             height="25"
             rx="3"
             fill="currentColor"
-            mask="url(#ch-bite-mask-light)"
+            mask="url(#ch-bite-mask-midnight)"
           />
           <circle cx="19.5" cy="10.5" r="2.8" fill="currentColor" />
         </svg>
@@ -107,11 +107,19 @@ export default function HeroSection({
     ? activePreview.theme
     : DEFAULT_CHAMBERS_THEME;
 
+  const bannerSrc = activePreview
+    ? activePreview.backdropImage
+    : HERO_DEFAULT_IMAGE;
+
+  const bannerAlt = activePreview
+    ? activePreview.backdropAlt
+    : 'Historic British Georgian legal chambers in twilight glow representing Clarkson Hirst Solicitors';
+
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setParallax({ x: nx * -16, y: ny * -10 });
+    setParallax({ x: nx * -18, y: ny * -12 });
   };
 
   return (
@@ -119,12 +127,13 @@ export default function HeroSection({
       id="top"
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setParallax({ x: 0, y: 0 })}
-      className="relative min-h-[100dvh] w-full overflow-hidden bg-white flex flex-col justify-between pt-[74px]"
+      className="relative min-h-[100dvh] w-full overflow-hidden flex flex-col justify-between pt-[74px] transition-colors duration-700"
       style={{
-        ['--hero-base' as string]: '#ffffff',
+        backgroundColor: currentTheme.baseBg,
+        ['--hero-base' as string]: currentTheme.baseBg,
       }}
     >
-      {/* Crisp White Editorial Backdrop with Subtle Architectural Photo & Category Tint */}
+      {/* Deep-Space Midnight Full-Bleed Hero Banner with Harmonized Category Atmosphere */}
       <div className="hero-plate-scrim absolute inset-0 overflow-hidden pointer-events-none">
         <div
           className="absolute inset-[-24px] transition-transform duration-300 ease-out"
@@ -138,7 +147,7 @@ export default function HeroSection({
             aria-hidden="true"
             referrerPolicy="no-referrer"
             className={`animate-hero-drift absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
-              activePreview ? 'opacity-0' : 'opacity-45'
+              activePreview ? 'opacity-0' : 'opacity-85'
             }`}
           />
 
@@ -150,92 +159,138 @@ export default function HeroSection({
               aria-hidden="true"
               referrerPolicy="no-referrer"
               className={`animate-hero-drift absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
-                activePreview?.id === cat.id ? 'opacity-45' : 'opacity-0'
+                activePreview?.id === cat.id ? 'opacity-85' : 'opacity-0'
               }`}
             />
           ))}
         </div>
 
-        {/* Soft Category Accent Wash over White */}
+        {/* Celestial Deep-Space Radial Harmony */}
         <div
           className="absolute inset-0 transition-all duration-700"
           style={{
-            background: `radial-gradient(ellipse 70% 65% at 78% 35%, ${currentTheme.glowColor}, ${currentTheme.secondaryGlow} 48%, transparent 85%)`,
+            background: `radial-gradient(ellipse 75% 70% at 74% 34%, ${currentTheme.glowColor}, ${currentTheme.secondaryGlow} 48%, ${currentTheme.baseBg} 94%)`,
+            mixBlendMode: 'screen',
+            opacity: 0.72,
           }}
         />
       </div>
 
       {/* Main Hero Composition */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-[75px] pt-12 md:pt-20 lg:pt-24 pb-10 flex-1 flex flex-col justify-center">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
-          {/* Left Dominant Typography & CTA */}
-          <div className="lg:col-span-8">
-            <p
-              className="animate-rise-1 text-[13px] font-semibold tracking-[0.04em] mb-4 transition-colors duration-500"
-              style={{ color: currentTheme.accentHex }}
-            >
-              {activePreview
-                ? `${activePreview.number} · ${activePreview.title} · ${activePreview.accreditation}`
-                : 'Clarkson Hirst Solicitors · Established Over 30 Years · SRA 543248'}
-            </p>
-
-            <h1 className="animate-rise-2 text-[clamp(2.35rem,5vw,4.35rem)] leading-[1.11] font-medium tracking-[-0.02em] text-[#0f172a] text-balance">
-              <span className="block">Trusted Legal Counsel</span>
-              <span className="block">Across Lancashire &amp; Cumbria</span>
-            </h1>
-
-            <p className="animate-rise-3 mt-6 md:mt-8 max-w-[58ch] text-[16px] md:text-[18.5px] leading-[1.55] font-normal text-[#334155]">
-              {activePreview
-                ? activePreview.summary
-                : 'Specialist legal representation for individuals, families, and businesses with upfront fee clarity, 24-hour callback response, and four North West offices.'}
-            </p>
-
-            <div className="animate-rise-4 mt-8 md:mt-10 flex flex-wrap items-center gap-6 sm:gap-8">
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center h-[50px] px-8 rounded-full text-white text-[15.5px] md:text-[16.5px] font-semibold tracking-[-0.005em] whitespace-nowrap shrink-0 shadow-sm hover:opacity-90 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
-                style={{ backgroundColor: currentTheme.accentHex }}
-              >
-                Get Started
-              </a>
-              <a
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 h-[50px] text-[#0f172a] text-[15.5px] md:text-[16.5px] font-semibold tracking-[0.005em] whitespace-nowrap shrink-0 hover:opacity-75 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40 rounded px-1"
-              >
-                <span>Explore Practice Areas</span>
-                <ArrowRight
-                  className="w-4 h-4 transition-colors duration-500"
-                  style={{ color: currentTheme.accentHex }}
-                />
-              </a>
-            </div>
-          </div>
-
-          {/* Right Interactive Category Atmosphere Selector */}
-          <div className="lg:col-span-4 animate-rise-4">
+      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-6 md:px-12 lg:px-[75px] pt-10 md:pt-16 lg:pt-20 pb-10 flex-1 flex flex-col justify-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left Typography Overlay — 80% Deep-Space Midnight Glass */}
+          <div className="lg:col-span-7">
             <div
-              className="pointer-card rounded-2xl bg-white/90 backdrop-blur-xl border border-slate-200/90 shadow-lg p-5 md:p-6"
+              className="pointer-card rounded-3xl backdrop-blur-xl border border-white/[0.14] border-t-white/[0.22] shadow-2xl p-7 md:p-10 transition-colors duration-700"
               style={{
+                backgroundColor: currentTheme.surfaceBg,
                 ['--card-glow' as string]: currentTheme.glowColor,
               }}
             >
-              <div className="flex items-center justify-between mb-3.5">
-                <span className="text-[12.5px] font-semibold text-slate-600">
+              <p
+                className="animate-rise-1 text-[13px] font-semibold tracking-[0.04em] mb-4 transition-colors duration-500"
+                style={{ color: currentTheme.accentHex }}
+              >
+                {activePreview
+                  ? `${activePreview.number} · ${activePreview.title} · ${activePreview.accreditation}`
+                  : 'Clarkson Hirst Solicitors · Established Over 30 Years · SRA 543248'}
+              </p>
+
+              <h1 className="animate-rise-2 text-[clamp(2.15rem,4.4vw,3.95rem)] leading-[1.11] font-normal tracking-[-0.02em] text-[#f8fafc] text-balance">
+                <span className="block">Trusted Legal Counsel</span>
+                <span className="block">Across Lancashire &amp; Cumbria</span>
+              </h1>
+
+              <p className="animate-rise-3 mt-5 md:mt-6 max-w-[56ch] text-[16px] md:text-[18px] leading-[1.58] font-normal text-[#cbd5e1]">
+                {activePreview
+                  ? activePreview.summary
+                  : 'Specialist legal representation for individuals, families, and businesses with upfront fee clarity, 24-hour callback response, and four North West offices.'}
+              </p>
+
+              <div className="animate-rise-4 mt-7 md:mt-9 flex flex-wrap items-center gap-5 sm:gap-7">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center justify-center h-[50px] px-8 rounded-full text-[#050814] text-[15.5px] font-semibold tracking-[-0.005em] whitespace-nowrap shrink-0 shadow-lg hover:opacity-90 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  style={{ backgroundColor: currentTheme.accentHex }}
+                >
+                  Get Started
+                </a>
+                <a
+                  href="#services"
+                  className="inline-flex items-center justify-center gap-2 h-[50px] text-[#f8fafc] text-[15.5px] font-medium tracking-[0.005em] whitespace-nowrap shrink-0 hover:opacity-80 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1"
+                >
+                  <span>Explore Practice Areas</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-colors duration-500"
+                    style={{ color: currentTheme.accentHex }}
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Featured Hero Banner + 80% Midnight Category Switcher */}
+          <div className="lg:col-span-5 animate-rise-4 space-y-4">
+            <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-white/[0.16] shadow-2xl bg-[#080d1e]">
+              <img
+                src={bannerSrc}
+                alt={bannerAlt}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover transition-all duration-700"
+              />
+              <div
+                className="absolute inset-0 transition-colors duration-700"
+                style={{
+                  background: `linear-gradient(to top, ${currentTheme.baseBg} 4%, rgba(5,8,20,0.35) 45%, transparent 100%)`,
+                }}
+              />
+              <div className="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
+                <div>
+                  <p
+                    className="text-[12px] font-medium transition-colors duration-500"
+                    style={{ color: currentTheme.accentHex }}
+                  >
+                    {activePreview
+                      ? activePreview.accreditation
+                      : 'Lancaster · Kendal · Barrow · Blackpool'}
+                  </p>
+                  <p className="text-[18px] font-medium text-[#f8fafc] leading-snug">
+                    {activePreview
+                      ? activePreview.title
+                      : 'Clarkson Hirst Solicitors'}
+                  </p>
+                </div>
+                <span className="text-[12.5px] font-medium text-[#cbd5e1] tabular-nums shrink-0">
+                  {activePreview ? activePreview.funding : '24h Callback'}
+                </span>
+              </div>
+            </div>
+
+            <div
+              className="pointer-card rounded-2xl backdrop-blur-xl border border-white/[0.14] shadow-2xl p-4 md:p-5 transition-colors duration-700"
+              style={{
+                backgroundColor: currentTheme.surfaceBg,
+                ['--card-glow' as string]: currentTheme.glowColor,
+              }}
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[12.5px] font-medium text-[#cbd5e1]">
                   Explore Legal Categories
                 </span>
                 {activeCategoryId && (
                   <button
                     type="button"
                     onClick={() => onPreviewCategory(null)}
-                    className="text-[12px] font-semibold transition-colors hover:opacity-75"
+                    className="text-[12px] font-semibold transition-colors hover:text-[#f8fafc]"
                     style={{ color: currentTheme.accentHex }}
                   >
-                    Reset View
+                    Reset Banner
                   </button>
                 )}
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2">
                 {PRACTICE_CATEGORIES.map((cat) => {
                   const isFocused = activeCategoryId === cat.id;
                   return (
@@ -248,18 +303,18 @@ export default function HeroSection({
                         onPreviewCategory(cat.id);
                         onJumpToCategory(cat.id);
                       }}
-                      className="text-left px-3.5 py-2.5 rounded-lg border text-[13px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40"
+                      className="text-left px-3 py-2 rounded-lg border text-[12.5px] font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                       style={
                         isFocused
                           ? {
                               backgroundColor: cat.theme.accentHex,
-                              color: '#ffffff',
+                              color: '#050814',
                               borderColor: cat.theme.accentHex,
                             }
                           : {
-                              backgroundColor: '#f8fafc',
-                              color: '#1e293b',
-                              borderColor: '#e2e8f0',
+                              backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                              color: '#e2e8f0',
+                              borderColor: 'rgba(255, 255, 255, 0.12)',
                             }
                       }
                     >
@@ -273,20 +328,23 @@ export default function HeroSection({
         </div>
       </div>
 
-      {/* Bottom Accreditation Strip */}
-      <div className="animate-fade-strip relative z-10 w-full border-t border-slate-200 bg-white/85 backdrop-blur-md">
+      {/* Bottom Accreditation Strip — 80% Deep-Space Midnight Overlay */}
+      <div
+        className="animate-fade-strip relative z-10 w-full border-t border-white/[0.1] backdrop-blur-xl transition-colors duration-700"
+        style={{ backgroundColor: currentTheme.surfaceBg }}
+      >
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[75px] py-5">
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-4 items-center text-slate-500">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-4 items-center text-[#94a3b8]">
             {ACCREDITATIONS.map((item) => (
               <div key={item.id} className="flex items-center gap-3 min-w-0">
                 <span style={{ color: currentTheme.accentHex }}>
                   <AccreditationIcon id={item.id} />
                 </span>
                 <div className="min-w-0 leading-tight">
-                  <div className="text-[14px] font-semibold tracking-[-0.01em] text-[#0f172a] truncate">
+                  <div className="text-[14px] font-semibold tracking-[-0.01em] text-[#f8fafc] truncate">
                     {item.label}
                   </div>
-                  <div className="text-[12px] font-normal text-slate-500 tabular-nums truncate">
+                  <div className="text-[12px] font-normal text-[#94a3b8] tabular-nums truncate">
                     {item.sub}
                   </div>
                 </div>

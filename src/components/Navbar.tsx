@@ -26,25 +26,26 @@ export function BrandMark({ className = 'w-7 h-10' }: { className?: string }) {
     >
       <defs>
         <linearGradient
-          id="ch-brand-grad-light"
+          id="ch-brand-grad"
           x1="8"
           y1="0"
           x2="34.1"
           y2="28.9"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="#0f172a" />
-          <stop offset="0.45" stopColor="#1e3a6d" />
-          <stop offset="0.75" stopColor="#334155" />
-          <stop offset="1" stopColor="#0f172a" />
+          <stop offset="0" stopColor="#b8c4d9" />
+          <stop offset="0.34" stopColor="#e3be7a" />
+          <stop offset="0.58" stopColor="#64748b" />
+          <stop offset="0.82" stopColor="#cbd5e1" />
+          <stop offset="1" stopColor="#f8fafc" />
         </linearGradient>
       </defs>
       <path
         d="M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z"
-        fill="url(#ch-brand-grad-light)"
+        fill="url(#ch-brand-grad)"
       />
-      <rect x="0.5" y="18.5" width="9" height="10" fill="#d9b675" />
-      <rect x="22" y="19.5" width="9.5" height="9.5" fill="#d9b675" />
+      <rect x="0.5" y="18.5" width="9" height="10" fill="#f8fafc" />
+      <rect x="22" y="19.5" width="9.5" height="9.5" fill="#f8fafc" />
     </svg>
   );
 }
@@ -83,26 +84,26 @@ export default function Navbar({
 
   return (
     <>
-      <header className="animate-rise-1 fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200/80">
+      <header className="animate-rise-1 fixed top-0 inset-x-0 z-50 bg-[#050814]/80 backdrop-blur-xl border-b border-white/[0.1]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[75px] h-[74px] flex items-center justify-between gap-8">
           <a
             href="#top"
             aria-label="Clarkson Hirst Solicitors Home"
-            className="flex items-center gap-3.5 text-[#0f172a] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40 rounded"
+            className="flex items-center gap-3.5 text-[#f8fafc] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
           >
             <BrandMark className="w-[24px] h-[36px] shrink-0" />
-            <span className="text-[18px] font-semibold tracking-[-0.015em] text-[#0f172a]">
+            <span className="text-[18px] font-medium tracking-[-0.015em] text-[#f8fafc]">
               Clarkson Hirst
             </span>
           </a>
 
           <nav
             aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-[14.5px] font-medium text-[#334155]"
+            className="hidden lg:flex items-center gap-6 text-[14.5px] font-normal text-[#cbd5e1]"
           >
             <a
               href="#top"
-              className="whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-1"
+              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
             >
               Home
             </a>
@@ -115,7 +116,7 @@ export default function Navbar({
               <a
                 href="#about"
                 onClick={() => setOpenDropdown(null)}
-                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-2"
+                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-2"
               >
                 <span>About</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-70" />
@@ -123,13 +124,13 @@ export default function Navbar({
 
               {openDropdown === 'about' && (
                 <div className="absolute left-0 top-full pt-1.5 w-60 z-50">
-                  <div className="rounded-xl bg-white/98 backdrop-blur-2xl border border-slate-200 shadow-xl p-2">
+                  <div className="rounded-xl bg-[#080e20]/92 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-2">
                     {ABOUT_SUBLINKS.map((item) => (
                       <a
                         key={item.href}
                         href={item.href}
                         onClick={() => setOpenDropdown(null)}
-                        className="block px-3.5 py-2.5 rounded-lg text-[13.5px] text-slate-700 hover:text-[#0f172a] hover:bg-slate-100/80 transition-colors"
+                        className="block px-3.5 py-2.5 rounded-lg text-[13.5px] text-[#cbd5e1] hover:text-[#f8fafc] hover:bg-white/[0.08] transition-colors"
                       >
                         {item.label}
                       </a>
@@ -147,7 +148,7 @@ export default function Navbar({
               <a
                 href="#services"
                 onClick={() => setOpenDropdown(null)}
-                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-2"
+                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-2"
               >
                 <span>Services</span>
                 <ChevronDown className="w-3.5 h-3.5 opacity-70" />
@@ -155,7 +156,7 @@ export default function Navbar({
 
               {openDropdown === 'services' && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 w-[520px] z-50">
-                  <div className="rounded-2xl bg-white/98 backdrop-blur-2xl border border-slate-200 shadow-2xl p-3 grid grid-cols-2 gap-1.5">
+                  <div className="rounded-2xl bg-[#080e20]/92 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-3 grid grid-cols-2 gap-1.5">
                     {PRACTICE_CATEGORIES.map((cat) => (
                       <button
                         key={cat.id}
@@ -164,9 +165,9 @@ export default function Navbar({
                           setOpenDropdown(null);
                           onSelectService(cat.id);
                         }}
-                        className="text-left px-3.5 py-2.5 rounded-xl hover:bg-slate-100/90 transition-colors group"
+                        className="text-left px-3.5 py-2.5 rounded-xl hover:bg-white/[0.08] transition-colors group"
                       >
-                        <div className="text-[13.5px] font-semibold text-[#0f172a] flex items-center justify-between gap-2">
+                        <div className="text-[13.5px] font-medium text-[#f8fafc] flex items-center justify-between gap-2">
                           <span>{cat.title}</span>
                           <span
                             className="text-[11px] tabular-nums"
@@ -175,7 +176,7 @@ export default function Navbar({
                             {cat.number}
                           </span>
                         </div>
-                        <div className="text-[12px] text-slate-500 mt-0.5 truncate">
+                        <div className="text-[12px] text-[#94a3b8] mt-0.5 truncate">
                           {cat.funding}
                         </div>
                       </button>
@@ -187,21 +188,21 @@ export default function Navbar({
 
             <a
               href="#people"
-              className="whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-1"
+              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
             >
               Our People
             </a>
 
             <a
               href="#costs"
-              className="whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-1"
+              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
             >
               Costs
             </a>
 
             <a
               href="#contact"
-              className="whitespace-nowrap shrink-0 hover:text-[#0f172a] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/30 rounded px-1 py-1"
+              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
             >
               Contact
             </a>
@@ -210,7 +211,7 @@ export default function Navbar({
           <div className="flex items-center gap-3 shrink-0">
             <a
               href="#contact"
-              className="hidden lg:inline-flex items-center justify-center h-[42px] px-6 rounded-full text-white text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+              className="hidden lg:inline-flex items-center justify-center h-[42px] px-6 rounded-full text-[#050814] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 transition-all duration-200 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               style={{ backgroundColor: accentHex }}
             >
               Request Callback
@@ -221,15 +222,15 @@ export default function Navbar({
               onClick={onToggleMenu}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden relative w-11 h-11 rounded-full bg-slate-100 border border-slate-200 flex flex-col items-center justify-center gap-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900/40"
+              className="lg:hidden relative w-11 h-11 rounded-full bg-white/[0.08] border border-white/[0.16] backdrop-blur-md flex flex-col items-center justify-center gap-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <span
-                className={`block w-4 h-[1.5px] bg-[#0f172a] transition-transform duration-200 ${
+                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-200 ${
                   menuOpen ? 'translate-y-[3.25px] rotate-45' : ''
                 }`}
               />
               <span
-                className={`block w-4 h-[1.5px] bg-[#0f172a] transition-transform duration-200 ${
+                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-200 ${
                   menuOpen ? '-translate-y-[3.25px] -rotate-45' : ''
                 }`}
               />
@@ -242,7 +243,7 @@ export default function Navbar({
       <nav
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
-        className={`lg:hidden fixed inset-0 z-40 overflow-y-auto bg-white/98 backdrop-blur-2xl transition-all duration-300 flex flex-col justify-between px-7 pt-24 pb-10 ${
+        className={`lg:hidden fixed inset-0 z-40 overflow-y-auto bg-[#050814]/95 backdrop-blur-2xl transition-all duration-300 flex flex-col justify-between px-7 pt-24 pb-10 ${
           menuOpen
             ? 'opacity-100 visible pointer-events-auto'
             : 'opacity-0 invisible pointer-events-none'
@@ -250,17 +251,17 @@ export default function Navbar({
       >
         <div>
           <p
-            className="text-[12px] font-semibold tracking-[0.06em] mb-5"
+            className="text-[12px] font-medium tracking-[0.06em] mb-5"
             style={{ color: accentHex }}
           >
             Menu
           </p>
-          <ul className="space-y-1 border-t border-slate-200 pt-3">
+          <ul className="space-y-1 border-t border-white/[0.1] pt-3">
             <li>
               <a
                 href="#top"
                 onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a] border-b border-slate-200"
+                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
               >
                 <span>Home</span>
                 <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
@@ -270,17 +271,17 @@ export default function Navbar({
               <a
                 href="#about"
                 onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a] border-b border-slate-200"
+                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
               >
                 <span>About</span>
                 <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
               </a>
             </li>
-            <li className="border-b border-slate-200">
+            <li className="border-b border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => setMobileServicesOpen((v) => !v)}
-                className="w-full flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a]"
+                className="w-full flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc]"
               >
                 <span>Services</span>
                 <ChevronDown
@@ -300,7 +301,7 @@ export default function Navbar({
                         onCloseMenu();
                         onSelectService(cat.id);
                       }}
-                      className="text-left py-2 text-[15px] text-slate-600 hover:text-[#0f172a]"
+                      className="text-left py-2 text-[15px] text-[#cbd5e1] hover:text-white"
                     >
                       {cat.number} · {cat.title}
                     </button>
@@ -312,7 +313,7 @@ export default function Navbar({
               <a
                 href="#people"
                 onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a] border-b border-slate-200"
+                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
               >
                 <span>Our People</span>
                 <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
@@ -322,7 +323,7 @@ export default function Navbar({
               <a
                 href="#costs"
                 onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a] border-b border-slate-200"
+                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
               >
                 <span>Costs</span>
                 <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
@@ -332,7 +333,7 @@ export default function Navbar({
               <a
                 href="#contact"
                 onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#0f172a] border-b border-slate-200"
+                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
               >
                 <span>Contact</span>
                 <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
@@ -345,7 +346,7 @@ export default function Navbar({
           <a
             href="#contact"
             onClick={onCloseMenu}
-            className="w-full h-12 rounded-full text-white font-semibold text-[16px] flex items-center justify-center"
+            className="w-full h-12 rounded-full text-[#050814] font-semibold text-[16px] flex items-center justify-center"
             style={{ backgroundColor: accentHex }}
           >
             Request Free Callback
@@ -353,7 +354,7 @@ export default function Navbar({
           <a
             href="tel:0152439760"
             onClick={onCloseMenu}
-            className="w-full h-12 text-[#0f172a] font-medium text-[15px] flex items-center justify-center tabular-nums"
+            className="w-full h-12 text-[#f8fafc] font-medium text-[15px] flex items-center justify-center tabular-nums"
           >
             Lancaster Head Office · 01524 39760
           </a>
