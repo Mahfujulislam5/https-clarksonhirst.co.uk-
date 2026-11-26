@@ -77,10 +77,10 @@ export const HERO_DEFAULT_IMAGE =
   '/src/assets/images/hero_legal_chambers_1795717534325.jpg';
 
 export const DEFAULT_CHAMBERS_THEME: CategoryTheme = {
-  baseBg: '#080D18',
-  surfaceBg: '#0E1628',
-  glowColor: 'rgba(212, 175, 106, 0.22)',
-  secondaryGlow: 'rgba(32, 58, 108, 0.38)',
+  baseBg: '#040711',
+  surfaceBg: '#0A1122',
+  glowColor: 'rgba(217, 182, 117, 0.24)',
+  secondaryGlow: 'rgba(24, 46, 94, 0.42)',
   accentHex: '#D9B675',
   accentSoft: 'rgba(217, 182, 117, 0.16)',
 };

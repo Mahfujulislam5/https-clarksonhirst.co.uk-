@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { PRACTICE_CATEGORIES } from '../data/clarksonHirstData';
 
@@ -7,6 +7,7 @@ interface NavbarProps {
   onToggleMenu: () => void;
   onCloseMenu: () => void;
   accentHex: string;
+  glowColor: string;
   onSelectService: (categoryId: string) => void;
 }
 
@@ -15,6 +16,50 @@ const ABOUT_SUBLINKS = [
   { label: 'Our Values & Client Charter', href: '#charter' },
   { label: 'Client Feedback', href: '#feedback' },
 ];
+
+function MagneticControl({
+  children,
+  strength = 0.28,
+  className = '',
+}: {
+  children: ReactNode;
+  strength?: number;
+  className?: string;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = ref.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+    const clampedX = Math.max(-7, Math.min(7, dx));
+    const clampedY = Math.max(-5, Math.min(5, dy));
+    el.style.transition = 'transform 120ms cubic-bezier(0.16, 1, 0.3, 1)';
+    el.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0)`;
+  };
+
+  const handlePointerLeave = () => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.transition = 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
+    el.style.transform = 'translate3d(0px, 0px, 0)';
+  };
+
+  return (
+    <div
+      ref={ref}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={handlePointerLeave}
+      className={`inline-flex items-center ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 export function BrandMark({ className = 'w-7 h-10' }: { className?: string }) {
   return (
@@ -55,6 +100,7 @@ export default function Navbar({
   onToggleMenu,
   onCloseMenu,
   accentHex,
+  glowColor,
   onSelectService,
 }: NavbarProps) {
   const [openDropdown, setOpenDropdown] = useState<'about' | 'services' | null>(
@@ -82,32 +128,49 @@ export default function Navbar({
     };
   }, [menuOpen, openDropdown, onCloseMenu]);
 
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [menuOpen]);
+
+  const staggerStyle = (delayMs: number) => ({
+    transitionDelay: menuOpen ? `${delayMs}ms` : '0ms',
+    transform: menuOpen ? 'translateY(0)' : 'translateY(16px)',
+    opacity: menuOpen ? 1 : 0,
+  });
+
   return (
     <>
-      <header className="animate-rise-1 fixed top-0 inset-x-0 z-50 bg-[#080d18]/85 backdrop-blur-xl border-b border-white/[0.09]">
+      <header className="animate-rise-1 fixed top-0 inset-x-0 z-50 bg-[#040711]/78 backdrop-blur-xl border-b border-white/[0.08]">
         <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[75px] h-[74px] flex items-center justify-between gap-8">
-          <a
-            href="#top"
-            aria-label="Clarkson Hirst Solicitors Home"
-            className="flex items-center gap-3.5 text-[#f8fafc] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
-          >
-            <BrandMark className="w-[24px] h-[36px] shrink-0" />
-            <span className="text-[18px] font-medium tracking-[-0.015em] text-[#f8fafc]">
-              Clarkson Hirst
-            </span>
-          </a>
-
-          {/* Navigation matching clarksonhirst.co.uk structure: Home · About · Services · Our People · Costs · Contact */}
-          <nav
-            aria-label="Primary"
-            className="hidden lg:flex items-center gap-6 text-[14.5px] font-normal text-[#c3cad6]"
-          >
+          <MagneticControl strength={0.18}>
             <a
               href="#top"
-              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
+              aria-label="Clarkson Hirst Solicitors Home"
+              className="flex items-center gap-3.5 text-[#f8fafc] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
             >
-              Home
+              <BrandMark className="w-[24px] h-[36px] shrink-0" />
+              <span className="text-[18px] font-medium tracking-[-0.015em] text-[#f8fafc]">
+                Clarkson Hirst
+              </span>
             </a>
+          </MagneticControl>
+
+          {/* Desktop Navigation with Magnetic Pull */}
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex items-center gap-5 text-[14.5px] font-normal text-[#c7cfdc]"
+          >
+            <MagneticControl>
+              <a
+                href="#top"
+                className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.05]"
+              >
+                Home
+              </a>
+            </MagneticControl>
 
             {/* About Dropdown */}
             <div
@@ -115,18 +178,20 @@ export default function Navbar({
               onMouseEnter={() => setOpenDropdown('about')}
               onMouseLeave={() => setOpenDropdown(null)}
             >
-              <a
-                href="#about"
-                onClick={() => setOpenDropdown(null)}
-                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-2"
-              >
-                <span>About</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
-              </a>
+              <MagneticControl>
+                <a
+                  href="#about"
+                  onClick={() => setOpenDropdown(null)}
+                  className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-2 hover:bg-white/[0.05]"
+                >
+                  <span>About</span>
+                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                </a>
+              </MagneticControl>
 
               {openDropdown === 'about' && (
                 <div className="absolute left-0 top-full pt-1.5 w-60 z-50">
-                  <div className="rounded-xl bg-[#0c1426]/95 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-2">
+                  <div className="rounded-xl bg-[#070d1d]/95 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-2">
                     {ABOUT_SUBLINKS.map((item) => (
                       <a
                         key={item.href}
@@ -148,18 +213,20 @@ export default function Navbar({
               onMouseEnter={() => setOpenDropdown('services')}
               onMouseLeave={() => setOpenDropdown(null)}
             >
-              <a
-                href="#services"
-                onClick={() => setOpenDropdown(null)}
-                className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-2"
-              >
-                <span>Services</span>
-                <ChevronDown className="w-3.5 h-3.5 opacity-70" />
-              </a>
+              <MagneticControl>
+                <a
+                  href="#services"
+                  onClick={() => setOpenDropdown(null)}
+                  className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-2 hover:bg-white/[0.05]"
+                >
+                  <span>Services</span>
+                  <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+                </a>
+              </MagneticControl>
 
               {openDropdown === 'services' && (
                 <div className="absolute left-1/2 -translate-x-1/2 top-full pt-1.5 w-[520px] z-50">
-                  <div className="rounded-2xl bg-[#0c1426]/95 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-3 grid grid-cols-2 gap-1.5">
+                  <div className="rounded-2xl bg-[#070d1d]/95 backdrop-blur-2xl border border-white/[0.14] shadow-2xl p-3 grid grid-cols-2 gap-1.5">
                     {PRACTICE_CATEGORIES.map((cat) => (
                       <button
                         key={cat.id}
@@ -189,50 +256,58 @@ export default function Navbar({
               )}
             </div>
 
-            <a
-              href="#people"
-              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
-            >
-              Our People
-            </a>
+            <MagneticControl>
+              <a
+                href="#people"
+                className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.05]"
+              >
+                Our People
+              </a>
+            </MagneticControl>
 
-            <a
-              href="#costs"
-              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
-            >
-              Costs
-            </a>
+            <MagneticControl>
+              <a
+                href="#costs"
+                className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.05]"
+              >
+                Costs
+              </a>
+            </MagneticControl>
 
-            <a
-              href="#contact"
-              className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded px-1 py-1"
-            >
-              Contact
-            </a>
+            <MagneticControl>
+              <a
+                href="#contact"
+                className="whitespace-nowrap shrink-0 hover:text-[#f8fafc] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-2.5 py-1.5 hover:bg-white/[0.05]"
+              >
+                Contact
+              </a>
+            </MagneticControl>
           </nav>
 
           <div className="flex items-center gap-3 shrink-0">
-            <a
-              href="#contact"
-              className="hidden lg:inline-flex items-center justify-center h-[42px] px-6 rounded-full bg-[#ffffff] text-[#080d18] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 hover:bg-[#f0e6d2] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Request Callback
-            </a>
+            <MagneticControl strength={0.22}>
+              <a
+                href="#contact"
+                className="hidden lg:inline-flex items-center justify-center h-[42px] px-6 rounded-full bg-[#ffffff] text-[#040711] text-[14px] font-semibold tracking-[-0.01em] whitespace-nowrap shrink-0 hover:bg-[#f0e6d2] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                Request Callback
+              </a>
+            </MagneticControl>
 
             <button
               type="button"
               onClick={onToggleMenu}
               aria-expanded={menuOpen}
               aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden relative w-11 h-11 rounded-full bg-white/[0.08] border border-white/[0.16] backdrop-blur-md flex flex-col items-center justify-center gap-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="lg:hidden relative z-50 w-11 h-11 rounded-full bg-white/[0.07] border border-white/[0.16] backdrop-blur-xl flex flex-col items-center justify-center gap-[5px] transition-colors hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <span
-                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-200 ${
+                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-300 ease-out ${
                   menuOpen ? 'translate-y-[3.25px] rotate-45' : ''
                 }`}
               />
               <span
-                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-200 ${
+                className={`block w-4 h-[1.5px] bg-[#f8fafc] transition-transform duration-300 ease-out ${
                   menuOpen ? '-translate-y-[3.25px] -rotate-45' : ''
                 }`}
               />
@@ -241,124 +316,249 @@ export default function Navbar({
         </div>
       </header>
 
-      {/* Portrait / Mobile Overlay Menu */}
+      {/* Full-Screen Frosted Glassmorphism Mobile Navigation with Staggered Entrance */}
       <nav
         aria-label="Mobile navigation"
         aria-hidden={!menuOpen}
-        className={`lg:hidden fixed inset-0 z-40 overflow-y-auto bg-[#080d18]/96 backdrop-blur-2xl transition-all duration-300 flex flex-col justify-between px-7 pt-24 pb-10 ${
+        className={`lg:hidden fixed inset-0 z-40 overflow-y-auto transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           menuOpen
             ? 'opacity-100 visible pointer-events-auto'
             : 'opacity-0 invisible pointer-events-none'
         }`}
       >
-        <div>
-          <p
-            className="text-[12px] font-medium tracking-[0.06em] mb-5"
-            style={{ color: accentHex }}
-          >
-            Menu
-          </p>
-          <ul className="space-y-1 border-t border-white/[0.1] pt-3">
-            <li>
-              <a
-                href="#top"
-                onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
-              >
-                <span>Home</span>
-                <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
-              </a>
-            </li>
-            <li>
-              <a
-                href="#about"
-                onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
-              >
-                <span>About</span>
-                <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
-              </a>
-            </li>
-            <li className="border-b border-white/[0.08]">
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen((v) => !v)}
-                className="w-full flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc]"
-              >
-                <span>Services</span>
-                <ChevronDown
-                  className={`w-5 h-5 transition-transform ${
-                    mobileServicesOpen ? 'rotate-180' : ''
-                  }`}
-                  style={{ color: accentHex }}
-                />
-              </button>
-              {mobileServicesOpen && (
-                <div className="pb-3 pl-3 grid grid-cols-1 gap-1.5">
-                  {PRACTICE_CATEGORIES.map((cat) => (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      onClick={() => {
-                        onCloseMenu();
-                        onSelectService(cat.id);
-                      }}
-                      className="text-left py-2 text-[15px] text-[#cbd2de] hover:text-white"
-                    >
-                      {cat.number} · {cat.title}
-                    </button>
-                  ))}
-                </div>
-              )}
-            </li>
-            <li>
-              <a
-                href="#people"
-                onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
-              >
-                <span>Our People</span>
-                <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
-              </a>
-            </li>
-            <li>
-              <a
-                href="#costs"
-                onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
-              >
-                <span>Costs</span>
-                <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
-              </a>
-            </li>
-            <li>
-              <a
-                href="#contact"
-                onClick={onCloseMenu}
-                className="flex items-center justify-between py-3 text-[23px] font-normal text-[#f8fafc] border-b border-white/[0.08]"
-              >
-                <span>Contact</span>
-                <ArrowUpRight className="w-5 h-5" style={{ color: accentHex }} />
-              </a>
-            </li>
-          </ul>
-        </div>
+        {/* Layered Frosted Glass & Category Ambient Aura */}
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 bg-[#040711]/82 backdrop-blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none transition-opacity duration-500"
+          style={{
+            background: `radial-gradient(ellipse 85% 60% at 85% 10%, ${glowColor}, transparent 65%), radial-gradient(ellipse 70% 55% at 10% 90%, rgba(28, 52, 108, 0.25), transparent 65%)`,
+          }}
+        />
 
-        <div className="flex flex-col gap-4 pt-8">
-          <a
-            href="#contact"
-            onClick={onCloseMenu}
-            className="w-full h-12 rounded-full bg-white text-[#080d18] font-semibold text-[16px] flex items-center justify-center"
+        <div className="relative z-10 min-h-full flex flex-col justify-between px-6 sm:px-10 pt-24 pb-10">
+          <div className="max-w-lg w-full mx-auto">
+            <div
+              className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-between mb-6 pb-4 border-b border-white/[0.1]"
+              style={staggerStyle(60)}
+            >
+              <span
+                className="text-[12.5px] font-medium tracking-[0.06em]"
+                style={{ color: accentHex }}
+              >
+                Navigation Menu
+              </span>
+              <span className="text-[12px] text-[#96a0b3] tabular-nums">
+                SRA ID 543248
+              </span>
+            </div>
+
+            <ul className="space-y-1">
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={staggerStyle(110)}
+              >
+                <a
+                  href="#top"
+                  onClick={onCloseMenu}
+                  className="group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] border-b border-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      01
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      Home
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: accentHex }}
+                  />
+                </a>
+              </li>
+
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={staggerStyle(160)}
+              >
+                <a
+                  href="#about"
+                  onClick={onCloseMenu}
+                  className="group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] border-b border-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      02
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      About
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: accentHex }}
+                  />
+                </a>
+              </li>
+
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border-b border-white/[0.06]"
+                style={staggerStyle(210)}
+              >
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen((v) => !v)}
+                  className="w-full flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      03
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      Services
+                    </span>
+                  </div>
+                  <ChevronDown
+                    className={`w-5 h-5 transition-transform duration-300 ${
+                      mobileServicesOpen ? 'rotate-180' : ''
+                    }`}
+                    style={{ color: accentHex }}
+                  />
+                </button>
+                {mobileServicesOpen && (
+                  <div className="pb-3 pl-9 pr-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {PRACTICE_CATEGORIES.map((cat) => (
+                      <button
+                        key={cat.id}
+                        type="button"
+                        onClick={() => {
+                          onCloseMenu();
+                          onSelectService(cat.id);
+                        }}
+                        className="text-left py-2 px-3 rounded-lg bg-white/[0.04] hover:bg-white/[0.09] text-[14px] text-[#e2e8f0] transition-colors"
+                      >
+                        {cat.title}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </li>
+
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={staggerStyle(260)}
+              >
+                <a
+                  href="#people"
+                  onClick={onCloseMenu}
+                  className="group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] border-b border-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      04
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      Our People
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: accentHex }}
+                  />
+                </a>
+              </li>
+
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={staggerStyle(310)}
+              >
+                <a
+                  href="#costs"
+                  onClick={onCloseMenu}
+                  className="group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] border-b border-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      05
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      Costs
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: accentHex }}
+                  />
+                </a>
+              </li>
+
+              <li
+                className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                style={staggerStyle(360)}
+              >
+                <a
+                  href="#contact"
+                  onClick={onCloseMenu}
+                  className="group flex items-center justify-between py-3.5 px-3 -mx-3 rounded-xl hover:bg-white/[0.06] border-b border-white/[0.06] transition-colors"
+                >
+                  <div className="flex items-baseline gap-4">
+                    <span
+                      className="text-[12px] font-medium tabular-nums opacity-80"
+                      style={{ color: accentHex }}
+                    >
+                      06
+                    </span>
+                    <span className="text-[24px] font-normal text-[#f8fafc] tracking-[-0.015em]">
+                      Contact
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    style={{ color: accentHex }}
+                  />
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div
+            className="mobile-menu-stagger transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] max-w-lg w-full mx-auto flex flex-col gap-3 pt-8"
+            style={staggerStyle(420)}
           >
-            Request Free Callback
-          </a>
-          <a
-            href="tel:0152439760"
-            onClick={onCloseMenu}
-            className="w-full h-12 text-[#f8fafc] font-medium text-[15px] flex items-center justify-center tabular-nums"
-          >
-            Lancaster Head Office · 01524 39760
-          </a>
+            <a
+              href="#callback"
+              onClick={onCloseMenu}
+              className="w-full h-12 rounded-full bg-white text-[#040711] font-semibold text-[15.5px] flex items-center justify-center shadow-lg"
+            >
+              Request Free Callback
+            </a>
+            <a
+              href="tel:0152439760"
+              onClick={onCloseMenu}
+              className="w-full h-12 rounded-full border border-white/[0.14] bg-white/[0.04] backdrop-blur-md text-[#f8fafc] font-medium text-[14.5px] flex items-center justify-center tabular-nums"
+            >
+              Lancaster Head Office · 01524 39760
+            </a>
+          </div>
         </div>
       </nav>
     </>

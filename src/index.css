@@ -3,12 +3,12 @@
 
 :root {
   --ink: #f8fafc;
-  --muted: #b4bccb;
-  --nav: #c3cad6;
+  --muted: #b8c1d1;
+  --nav: #c7cfdc;
   --strip: #96a0b3;
   --pill: #ffffff;
-  --pill-ink: #080d18;
-  --stage: #080d18;
+  --pill-ink: #040711;
+  --stage: #040711;
   --accent: #d9b675;
 }
 
@@ -26,27 +26,33 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Rich Midnight Navy & Category-Harmonized Scrims for Hero Legibility */
+/* Deep-Space Midnight Vignette & High-Contrast Scrims for Hero Legibility */
 .hero-plate-scrim::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
+    radial-gradient(
+      ellipse 92% 88% at 58% 44%,
+      rgba(4, 7, 17, 0.08) 22%,
+      rgba(4, 7, 17, 0.68) 72%,
+      rgba(3, 5, 13, 0.94) 100%
+    ),
     linear-gradient(
       to bottom,
-      rgba(8, 13, 24, 0.72) 0%,
-      rgba(8, 13, 24, 0.22) 28%,
-      rgba(8, 13, 24, 0.30) 60%,
-      rgba(8, 13, 24, 0.84) 86%,
-      var(--hero-base, #080d18) 100%
+      rgba(4, 7, 17, 0.80) 0%,
+      rgba(4, 7, 17, 0.30) 26%,
+      rgba(4, 7, 17, 0.36) 58%,
+      rgba(4, 7, 17, 0.88) 86%,
+      var(--hero-base, #040711) 100%
     ),
     linear-gradient(
       to right,
-      rgba(8, 13, 24, 0.90) 0%,
-      rgba(8, 13, 24, 0.72) 38%,
-      rgba(8, 13, 24, 0.24) 74%,
-      rgba(8, 13, 24, 0.62) 100%
+      rgba(4, 7, 17, 0.95) 0%,
+      rgba(4, 7, 17, 0.84) 38%,
+      rgba(4, 7, 17, 0.34) 72%,
+      rgba(4, 7, 17, 0.72) 100%
     );
 }
 
@@ -147,5 +153,12 @@ body {
   }
   .animate-hero-drift {
     animation: slowDrift 22s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-stagger {
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
   }
 }

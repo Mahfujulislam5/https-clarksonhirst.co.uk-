@@ -69,6 +69,7 @@ export default function App() {
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
         onCloseMenu={() => setMenuOpen(false)}
         accentHex={activeTheme.accentHex}
+        glowColor={activeTheme.glowColor}
         onSelectService={handleJumpToCategory}
       />
 
