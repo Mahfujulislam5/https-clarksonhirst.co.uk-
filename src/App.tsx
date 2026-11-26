@@ -55,10 +55,7 @@ export default function App() {
   };
 
   return (
-    <div
-      className="min-h-screen text-[#f8fafc] transition-colors duration-700"
-      style={{ backgroundColor: activeTheme.baseBg }}
-    >
+    <div className="min-h-screen bg-[#ffffff] text-[#0f172a]">
       <PointerAura
         accentHex={activeTheme.accentHex}
         glowColor={activeTheme.glowColor}
@@ -69,7 +66,6 @@ export default function App() {
         onToggleMenu={() => setMenuOpen((prev) => !prev)}
         onCloseMenu={() => setMenuOpen(false)}
         accentHex={activeTheme.accentHex}
-        glowColor={activeTheme.glowColor}
         onSelectService={handleJumpToCategory}
       />
 

@@ -129,9 +129,9 @@ export default function PointerAura({ accentHex, glowColor }: PointerAuraProps) 
       {hasFinePointer && (
         <div
           ref={glowRef}
-          className="fixed top-0 left-0 w-[360px] h-[360px] rounded-full opacity-0 transition-opacity duration-300"
+          className="fixed top-0 left-0 w-[340px] h-[340px] rounded-full opacity-0 transition-opacity duration-300"
           style={{
-            background: `radial-gradient(circle, ${glowColor} 0%, rgba(255,255,255,0.03) 42%, transparent 72%)`,
+            background: `radial-gradient(circle, ${glowColor} 0%, transparent 72%)`,
           }}
         />
       )}
@@ -146,7 +146,7 @@ export default function PointerAura({ accentHex, glowColor }: PointerAuraProps) 
             style={{
               borderColor: isPointerHoveringInteractive
                 ? accentHex
-                : 'rgba(248, 250, 252, 0.42)',
+                : 'rgba(15, 23, 42, 0.28)',
               backgroundColor: isPointerHoveringInteractive
                 ? glowColor
                 : 'transparent',
@@ -186,7 +186,7 @@ export default function PointerAura({ accentHex, glowColor }: PointerAuraProps) 
               width: 14,
               height: 14,
               backgroundColor: accentHex,
-              opacity: 0.55,
+              opacity: 0.45,
             }}
           />
         )
